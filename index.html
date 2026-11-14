@@ -310,6 +310,14 @@ label.lab{font-size:12px;font-weight:700;color:var(--muted);text-transform:upper
 .dp[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .warnbox{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:rgba(242,169,59,.10);border:1px solid rgba(242,169,59,.35)}
 .sheet .warnbox p{color:#f6cf8f;font-size:14px}
+.top.wo{gap:8px}
+.top.wo h1{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top.wo .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top.wo .btn.sm{padding:0 11px;font-size:14px;flex:none}
+.resume{gap:8px;padding:6px 6px 6px 14px}
+.resume-main{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left;padding:6px 0}
+.resume-main .grow{flex:1;min-width:0;display:flex;flex-direction:column}
+.resume-x{background:rgba(4,7,11,.35);color:var(--text)}
 </style>
 </head>
 <body>
@@ -525,6 +533,7 @@ const ICON = {
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L4 7l3 3M4 7h12M17 20l3-3-3-3M20 17H8"/></svg>'
 };
 
@@ -864,10 +873,18 @@ async function finishSave(btn){
   closeSheet(); S.view = 'verlauf'; render();
   toast(prs.length ? `Gespeichert · ${prs.length} neue${prs.length===1?'r Rekord':' Rekorde'}` : 'Workout gespeichert');
 }
-function openDiscard(){
-  openSheet(`<h2>Workout verwerfen?</h2><p>Alle Eingaben aus ${esc(S.draft ? S.draft.dayName : 'diesem Workout')} gehen verloren.</p><div class="acts"><button class="btn danger block" data-act="discard-yes">Verwerfen</button><button class="btn ghost block" data-act="close-sheet">Abbrechen</button></div>`);
+function openCancel(){
+  const d = S.draft; if (!d) return;
+  const st = sessionStats(d), n = st.done, word = n === 1 ? 'Satz' : 'Sätze';
+  openSheet(`<h2>Training abbrechen?</h2>
+    <p>${n ? `Du hast in ${esc(d.dayName)} schon ${n} ${word} abgehakt. Du kannst ${n === 1 ? 'ihn' : 'sie'} speichern oder alles verwerfen.` : `In ${esc(d.dayName)} ist noch kein Satz abgehakt. Beim Abbrechen wird nichts gespeichert.`}</p>
+    <div class="acts">
+      ${n ? `<button class="btn good block" data-act="finish-save">${n} ${word} speichern und beenden</button>` : ''}
+      <button class="btn danger block" data-act="discard-yes">Abbrechen, nichts speichern</button>
+      <button class="btn ghost block" data-act="close-sheet">Weiter trainieren</button>
+    </div>`);
 }
-function discard(){ S.draft = null; S.rest = null; scheduleSave(); if (S.mode==='cloud') flushDraft(); closeSheet(); S.view = 'training'; render(); toast('Workout verworfen'); }
+function discard(){ S.draft = null; S.rest = null; scheduleSave(); if (S.mode==='cloud') flushDraft(); closeSheet(); S.view = 'training'; render(); toast('Training abgebrochen, nichts gespeichert'); }
 function openDelete(id){
   const w = S.workouts.find(x=>x.id===id); if (!w) return;
   openSheet(`<h2>Workout löschen?</h2><p>${esc(w.dayName)} vom ${esc(fmtDate(w.startedAt))} wird aus Verlauf und Statistik entfernt.</p><div class="acts"><button class="btn danger block" data-act="del-yes" data-id="${esc(id)}">Löschen</button><button class="btn ghost block" data-act="close-sheet">Abbrechen</button></div>`);
@@ -992,11 +1009,14 @@ function renderTop(){
   const top = $('#top');
   if (S.view === 'workout' && S.draft){
     const r = ROUTINES[S.draft.dayId];
+    top.className = 'top wo';
     top.innerHTML = `<button class="back" data-act="minimize" aria-label="Workout minimieren">${ICON.down}</button>
-      <div class="grow"><h1>${esc(S.draft.dayName)}</h1><div class="sub">${esc(r ? r.focus : '')} · gestartet ${esc(fmtTime(S.draft.startedAt))}</div></div>
+      <div class="grow"><h1>${esc(S.draft.dayName)}</h1><div class="sub">${esc(r ? r.focus : '')} · seit ${esc(fmtTime(S.draft.startedAt))}</div></div>
+      <button class="back" data-act="discard" aria-label="Training abbrechen" title="Training abbrechen">${ICON.x}</button>
       <button class="btn primary sm" data-act="finish">Beenden</button>`;
     return;
   }
+  top.className = 'top';
   const sync = S.mode === 'cloud' ? '<span class="sync on"><i></i>Im Konto</span>' : S.mode === 'local' ? '<span class="sync off"><i></i>Nur dieses Gerät</span>' : '<span class="sync"><i></i>Verbinde …</span>';
   top.innerHTML = `<div class="grow"><h1>Logbuch</h1><div class="sub">${esc(splitLabel(curSplit()))}</div></div>${sync}`;
 }
@@ -1007,7 +1027,7 @@ function viewTraining(){
   const doneCount = slots.filter(s=>s.done).length;
   let h = '';
   if (S.draft){
-    h += `<button class="resume" data-act="resume"><span class="pulse"></span><span class="grow"><b>${esc(S.draft.dayName)} läuft</b><small>Tippen zum Fortsetzen</small></span><span class="time" id="resume-time">${fmtDur((now-S.draft.startedAt)/1000)}</span></button>`;
+    h += `<div class="resume"><button class="resume-main" data-act="resume"><span class="pulse"></span><span class="grow"><b>${esc(S.draft.dayName)} läuft</b><small>Tippen zum Fortsetzen</small></span><span class="time" id="resume-time">${fmtDur((now-S.draft.startedAt)/1000)}</span></button><button class="icon-btn resume-x" data-act="discard" aria-label="Training abbrechen">${ICON.x}</button></div>`;
   }
   h += `<button class="splitbar" data-act="splits"><span class="grow"><small>Dein Split</small><b>${esc(splitLabel(sp))}</b><small>${esc(daysLabel(sp))} · ${esc(sp.freq)}</small></span><span class="chip">Wechseln</span></button>`;
   const today = slots[ti];
@@ -1108,7 +1128,7 @@ function viewWorkout(){
     });
     h += `<div class="exc-f"><button class="btn ghost sm" data-act="add-set" data-ei="${ei}">+ Satz</button>${e.sets.length > 1 ? `<button class="btn ghost sm" data-act="rm-set" data-ei="${ei}">− Satz</button>` : ''}</div></section>`;
   });
-  h += `<button class="btn good block" data-act="finish">Workout beenden</button><button class="btn link" data-act="discard">Workout verwerfen</button>`;
+  h += `<button class="btn good block" data-act="finish">Workout beenden</button><button class="btn link" data-act="discard">Training abbrechen</button>`;
   return h;
 }
 function updateStats(){
@@ -1326,7 +1346,7 @@ document.addEventListener('click', ev => {
     case 'lib-group': S.libGroup = a.dataset.g; render(); break;
     case 'finish': openFinish(); break;
     case 'finish-save': finishSave(a); break;
-    case 'discard': openDiscard(); break;
+    case 'discard': openCancel(); break;
     case 'discard-yes': discard(); break;
     case 'del': openDelete(a.dataset.id); break;
     case 'del-yes': delWorkout(a.dataset.id, a); break;
