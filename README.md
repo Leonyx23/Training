@@ -5,10 +5,11 @@ Ein Trainings-Logbuch für Muskelaufbau als einzelne HTML-Datei. Im Aufbau orien
 ## Funktionen
 
 - **5 Splits zur Auswahl:** Ganzkörper (3 Tage), Upper/Lower (4 Tage), Upper/Lower + PPL (5 Tage), Push/Pull/Beine (6 Tage) und Push/Pull/Beine (3 Tage). Jeder Split hat einen Wochenplan mit Ruhetagen.
+- **Eigene Trainingstage:** Die Tage pro Split frei wählen. Wird ein Muskel an zwei Tagen hintereinander trainiert, warnt das Logbuch.
 - **Workout tracken:** Sätze mit kg und Wiederholungen eintragen, die Werte vom letzten Mal sehen und Sätze abhaken.
 - **Pausentimer:** startet beim Abhaken automatisch mit der Pausenzeit der Übung.
 - **Progression:** Wer in allen Sätzen das obere Ende der Wiederholungen schafft, bekommt mehr Gewicht vorgeschlagen.
-- **Übungsbibliothek:** 87 Übungen mit Ausführung, Hinweisen und Alternativen.
+- **Übungsbibliothek:** 88 Übungen mit Ausführung, Hinweisen und Alternativen.
 - **Übungen tauschen:** Fehlt ein Gerät, lässt sich jede Übung durch eine Alternative ersetzen, nur für heute oder dauerhaft.
 - **Verlauf und Fortschritt:** Workouts nach Woche, Volumen pro Woche, Gewichtsverlauf pro Übung, Rekorde mit geschätztem 1RM und eine Deload-Erinnerung nach 6 Wochen.
 

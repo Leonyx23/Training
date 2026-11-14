@@ -304,6 +304,12 @@ label.lab{font-size:12px;font-weight:700;color:var(--muted);text-transform:upper
 .mini span{font-size:11px;font-weight:700;text-align:center;padding:4px 0;border-radius:6px;background:var(--surface);color:#4f596b}
 .mini span.on{background:rgba(61,139,255,.2);color:#8fbcff}
 .alt .btn.ghost{background:var(--surface);border:1px solid var(--line);color:#8fbcff}
+.weekfoot{display:flex;justify-content:flex-end;margin-top:-4px}
+.daypick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dp{height:46px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font:700 17px/1 var(--font-display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dp[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.warnbox{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:rgba(242,169,59,.10);border:1px solid rgba(242,169,59,.35)}
+.sheet .warnbox p{color:#f6cf8f;font-size:14px}
 </style>
 </head>
 <body>
@@ -331,42 +337,43 @@ label.lab{font-size:12px;font-weight:700;color:var(--muted);text-transform:upper
 // X(id, Name, Muskelgruppe, Gerät, Nippard-Tier, Ausführung, Worauf achten, Alternativen)
 const EX = {};
 function X(id, n, m, e, t, how, cue, alts){ EX[id] = {id, n, m, e, t, how, cue, alts}; }
-const GROUPS = ['Brust','Rücken','Schultern','Bizeps','Trizeps','Beine','Po','Beinbeuger','Waden'];
+const GROUPS = ['Brust','Rücken','Schultern','Bizeps','Trizeps','Quadrizeps','Po','Beinbeuger','Waden'];
 
 // Brust
 X('machpress','Maschinen-Brustpresse','Brust','Maschine','S+','Sitz so einstellen, dass die Griffe auf Höhe der Brustmitte sind. Griffe nach vorne drücken, dann langsam zurück, bis die Brust gut gedehnt ist.','Schulterblätter bleiben hinten am Polster. Nippards Nr. 1 für die Brust.',['smithbench','bench','dbpress','pushupdef']);
-X('bench','Bankdrücken','Brust','Langhantel','A','Füße fest am Boden, Schulterblätter zusammen und nach unten ziehen. Stange kontrolliert zur unteren Brust senken und hochdrücken.','Handgelenke gerade über den Ellbogen, Ellbogen etwa 45 bis 70 Grad vom Körper.',['dbpress','smithbench','machpress','pushupdef']);
+X('bench','Bankdrücken','Brust','Langhantel','A','Füße fest am Boden, Schulterblätter zusammen und nach unten ziehen. Stange kontrolliert zur unteren Brust senken und hochdrücken.','Handgelenke gerade über den Ellbogen. Die Ellbogen nicht ganz zur Seite abspreizen, sondern leicht zum Körper ziehen. Die Stange nicht von der Brust abprallen lassen.',['dbpress','smithbench','machpress','pushupdef']);
 X('incbench','Schrägbankdrücken (Langhantel)','Brust','Langhantel','A','Bank auf etwa 30 Grad. Stange zur oberen Brust knapp unter dem Schlüsselbein senken und hochdrücken.','Eher flach einstellen, bei steiler Bank übernehmen die Schultern.',['inclinedb','incsmith','machpress']);
 X('inclinedb','Schrägbank-Kurzhanteldrücken','Brust','Kurzhantel','A','Bank auf etwa 30 Grad. Hanteln neben der oberen Brust starten, nach oben drücken und unten tief in die Dehnung gehen.','Gewicht pro Hantel eintragen. Unten nur so tief, wie die Schulter schmerzfrei bleibt.',['incbench','incsmith','machpress']);
 X('dbpress','Kurzhanteldrücken flach','Brust','Kurzhantel','A','Wie Bankdrücken, aber mit zwei Hanteln. Unten kommen die Hände tiefer als mit der Stange, das gibt mehr Dehnung.','Gewicht pro Hantel eintragen. Hanteln oben nicht zusammenschlagen.',['bench','machpress','smithbench']);
-X('smithbench','Bankdrücken an der Smith-Maschine','Brust','Smith-Maschine','A','Bank so unter die Stange stellen, dass sie zur unteren Brust läuft. Ausführung wie normales Bankdrücken.','Du kannst sicher bis nah ans Versagen gehen, weil du die Stange jederzeit einhaken kannst.',['bench','machpress','dbpress']);
+X('smithbench','Bankdrücken an der Smith-Maschine','Brust','Smith-Maschine','A','Bank so unter die Stange stellen, dass sie zur unteren Brust läuft. Ausführung wie normales Bankdrücken.','Du kannst sicher bis nah ans Versagen gehen, weil du die Stange mit einer Drehung der Handgelenke jederzeit einhaken kannst.',['bench','machpress','dbpress']);
 X('incsmith','Schrägbankdrücken an der Smith-Maschine','Brust','Smith-Maschine','A','Schrägbank auf etwa 30 Grad unter die Stange stellen. Stange zur oberen Brust senken und hochdrücken.','Bank so ausrichten, dass die Stange senkrecht über der oberen Brust läuft.',['incbench','inclinedb','machpress']);
 X('cablefly','Cable Flys sitzend','Brust','Kabel','S','Auf einer Bank zwischen zwei Kabelzügen sitzen. Mit leicht gebeugten Armen weit öffnen und die Hände vor der Brust zusammenführen.','Die Arme bleiben gleich gebeugt, die Bewegung kommt nur aus der Schulter.',['pecdeck','crossover','dbfly']);
 X('pecdeck','Butterfly (Pec Deck)','Brust','Maschine','A','Sitz so einstellen, dass die Griffe auf Brusthöhe sind. Arme vor der Brust zusammenführen und langsam weit öffnen.','Brust raus, Schultern unten lassen.',['cablefly','crossover','dbfly']);
 X('crossover','Cable Crossover stehend','Brust','Kabel','A','Zwischen zwei Kabelzügen stehen, leicht vorgebeugt. Griffe im Bogen vor dem Körper zusammenführen.','Ein Fuß nach vorne, damit du stabil stehst und nicht mitschwingst.',['cablefly','pecdeck','dbfly']);
 X('dbfly','Kurzhantel-Flys','Brust','Kurzhantel','A','Auf der Flachbank die Hanteln mit leicht gebeugten Armen seitlich absenken und im Bogen wieder zusammenführen.','Nicht zu schwer wählen, unten liegt viel Last auf der Schulter.',['cablefly','pecdeck','crossover']);
 X('dips','Dips','Brust','Körpergewicht','A','An den Barren stützen, Oberkörper leicht nach vorne lehnen, tief absenken und hochdrücken.','Zusatzgewicht in kg eintragen, ohne Zusatzgewicht 0. Bei Schulterschmerz weglassen.',['pushupdef','dbpress','machpress']);
-X('pushupdef','Deficit-Liegestütze','Brust','Körpergewicht','A','Hände auf zwei Hanteln oder Griffe, damit die Brust tiefer als die Hände sinken kann. Dann hochdrücken.','Der Körper bleibt ein Brett. Zusatzgewicht oder 0 eintragen.',['dips','dbpress','machpress']);
+X('pushupdef','Deficit-Liegestütze','Brust','Körpergewicht','A','Hände auf zwei Kurzhanteln oder Liegestützgriffe, damit die Brust tiefer als die Hände sinken kann. Dann hochdrücken.','Der Körper bleibt ein Brett. Zusatzgewicht oder 0 eintragen.',['dips','dbpress','machpress']);
 
 // Rücken
 X('pulldownw','Latzug breit','Rücken','Kabel','S','Stange etwas weiter als schulterbreit greifen. Zur oberen Brust ziehen, oben die Arme ganz strecken.','Denk an „Ellbogen in die Hosentaschen“, nicht an „Hände runter“.',['pullup','pulldownn','pulldown1']);
 X('pulldownn','Latzug neutral','Rücken','Kabel','S','Mit dem engen oder neutralen Griff zur Brust ziehen. Ellbogen dicht am Körper Richtung Hüfte führen.','Oben die Arme ganz lang werden lassen, das gibt die Dehnung.',['pulldownw','pullup','pulldown1']);
-X('pulldown1','Einarmiger Latzug kniend','Rücken','Kabel','S','Halb knien, einen Griff am oberen Kabel. Den Ellbogen nach unten zur Hüfte ziehen.','Oben die Schulter mit nach oben gehen lassen, das maximiert die Dehnung.',['pulldownn','pulldownw','dbrow']);
-X('pullup','Klimmzüge','Rücken','Körpergewicht','S','Schulterbreit im Obergriff hängen. Hochziehen, bis das Kinn über der Stange ist, unten ganz aushängen.','Zusatzgewicht in kg eintragen, sonst 0. Noch zu schwer? Latzug nehmen.',['pulldownw','pulldownn','chinup']);
+X('pulldown1','Einarmiger Latzug kniend','Rücken','Kabel','S','Neben dem hohen Kabelzug halb knien, einen Einzelgriff in der Hand. Den Ellbogen nach unten zur Hüfte ziehen.','Oben die Schulter mit nach oben gehen lassen, das maximiert die Dehnung.',['pulldownn','pulldownw','dbrow']);
+X('pullup','Klimmzüge','Rücken','Körpergewicht','S','Schulterbreit im Obergriff hängen. Hochziehen, bis das Kinn über der Stange ist, unten ganz aushängen.','Zusatzgewicht in kg eintragen, sonst 0. Noch zu schwer? Latzug oder Klimmzugmaschine mit Unterstützung nehmen.',['pulldownw','pulldownn','chinup']);
 X('chinup','Klimmzüge im Untergriff','Rücken','Körpergewicht','B','Wie Klimmzüge, aber im Untergriff schulterbreit. Der Bizeps arbeitet mehr mit.','Zusatzgewicht in kg eintragen, sonst 0.',['pullup','pulldownn']);
-X('csrow','Brustgestütztes Rudern','Rücken','Maschine','S','Brust gegen das Polster, die Arme vorne ganz gestreckt. Ellbogen nach hinten ziehen, Schulterblätter zusammen.','Die Brust bleibt am Polster, kein Schwung aus dem Oberkörper.',['cablerow','dbrow','meadows']);
+X('csrow','Brustgestütztes Rudern','Rücken','Maschine','S','An der Rudermaschine, am T-Bar-Gerät oder mit Kurzhanteln auf der Schrägbank. Brust gegen das Polster, die Arme vorne ganz gestreckt. Ellbogen nach hinten ziehen, Schulterblätter zusammen.','Die Brust bleibt am Polster, kein Schwung aus dem Oberkörper.',['cablerow','dbrow','meadows']);
 X('cablerow','Kabelrudern','Rücken','Kabel','S','Aufrecht sitzen, Füße an der Platte. Griff zum Bauch ziehen und vorne kontrolliert in die Dehnung gehen.','Breiter Griff betont den oberen Rücken, enger Griff den Latissimus.',['csrow','dbrow','meadows']);
-X('meadows','Meadows Row','Rücken','Langhantel','S','Langhantel mit einem Ende in einer Ecke oder Landmine. Seitlich daneben stehen, das freie Ende mit einer Hand greifen und hochrudern.','Die andere Hand auf dem Knie abstützen, Rücken gerade.',['dbrow','csrow','cablerow']);
+X('meadows','Meadows Row','Rücken','Langhantel','S','Ein Ende der Langhantel in eine Ecke oder Landmine stecken. Quer zur Stange stehen, das freie Ende mit einer Hand greifen und zur Hüfte rudern.','Die andere Hand auf dem Knie abstützen, Rücken gerade.',['dbrow','csrow','cablerow']);
 X('dbrow','Einarmiges Kurzhantelrudern','Rücken','Kurzhantel','A','Eine Hand und ein Knie auf der Bank. Hantel zur Hüfte ziehen, unten den Arm ganz strecken.','Im Bogen Richtung Hüfte ziehen, nicht gerade hoch zur Schulter.',['meadows','csrow','cablerow']);
 X('bbrow','Langhantelrudern','Rücken','Langhantel','B','Vorgebeugt mit geradem Rücken, Stange zum Bauchnabel ziehen.','Belastet den unteren Rücken. Brustgestütztes Rudern ist meist die bessere Wahl.',['csrow','dbrow','cablerow']);
-X('prayer','Latzug mit gestreckten Armen','Rücken','Kabel','A','Vor dem hohen Kabelzug leicht vorgebeugt, Arme fast gestreckt. Stange oder Seil im Bogen bis zu den Oberschenkeln ziehen.','Isoliert den Latissimus, gut als letzte Rückenübung.',['dbpullover','pulldown1']);
+X('prayer','Lat Prayer (gestreckte Arme)','Rücken','Kabel','A','Vor dem hohen Kabelzug leicht vorgebeugt, Arme fast gestreckt. Stange oder Seil im Bogen bis zu den Oberschenkeln ziehen.','Isoliert den Latissimus, gut als letzte Rückenübung.',['dbpullover','pulldown1']);
 X('dbpullover','Kurzhantel-Pullover','Rücken','Kurzhantel','A','Auf der Bank liegend eine Hantel mit beiden Händen über der Brust. Hinter den Kopf absenken, bis der Latissimus dehnt, dann zurück.','Arme leicht gebeugt lassen.',['prayer','pulldown1']);
 
 // Schultern
-X('cablelat','Seitheben am Kabel','Schultern','Kabel','S','Kabel auf Hüfthöhe, Griff in der entfernten Hand. Arm seitlich bis etwa Schulterhöhe heben und langsam ablassen.','Arm leicht vor dem Körper führen. Nippards Nr. 1 für die seitliche Schulter.',['leanlat','machlat','dblat']);
-X('leanlat','Seitheben einarmig angelehnt','Schultern','Kurzhantel','A','Mit einer Hand an einer Stange festhalten und leicht wegkippen. Mit der anderen Hand die Hantel seitlich heben.','Durch die Schräglage ist auch unten Spannung auf der Schulter.',['cablelat','dblat','machlat']);
-X('machlat','Seitheben an der Maschine','Schultern','Maschine','','Polster an der Außenseite der Oberarme, Arme seitlich bis Schulterhöhe heben.','Sitz so einstellen, dass die Schulter auf Höhe der Drehachse ist.',['cablelat','leanlat','dblat']);
-X('dblat','Seitheben mit Kurzhanteln','Schultern','Kurzhantel','B','Stehend die Hanteln seitlich bis Schulterhöhe heben und langsam ablassen.','Kein Schwung. Lieber leichter und sauber.',['cablelat','leanlat','machlat']);
+X('cablelat','Seitheben am Kabel','Schultern','Kabel','S','Seitlich zum Kabelzug stehen, das Kabel auf Handhöhe einstellen und den Griff in die Hand nehmen, die weiter weg ist. Arm seitlich bis etwa Schulterhöhe heben und langsam ablassen.','Arm leicht vor dem Körper führen. Nippards Nr. 1 für die seitliche Schulter.',['sidelat','machlat','leanlat']);
+X('leanlat','Seitheben weggelehnt','Schultern','Kurzhantel','B','Mit einer Hand an einer Stange festhalten und den Körper leicht wegkippen lassen. Mit der freien Hand die Hantel seitlich heben.','Mehr Bewegungsumfang als normales Seitheben, unten ist aber trotzdem wenig Spannung. Kabel oder seitlich liegend ist besser.',['cablelat','sidelat','machlat']);
+X('sidelat','Seitheben seitlich liegend','Schultern','Kurzhantel','A','Seitlich auf eine Schrägbank legen (etwa 30 bis 45 Grad). Die obere Hand hebt die Hantel vom Oberschenkel seitlich nach oben, bis der Arm fast senkrecht steht.','Hier ist die Spannung unten am größten, wo die Schulter gedehnt ist. Gute Kurzhantel-Alternative zum Kabel.',['cablelat','machlat','dblat']);
+X('machlat','Seitheben an der Maschine','Schultern','Maschine','','Polster an der Außenseite der Oberarme, Arme seitlich bis Schulterhöhe heben.','Sitz so einstellen, dass die Schulter auf Höhe der Drehachse ist.',['cablelat','sidelat','dblat']);
+X('dblat','Seitheben mit Kurzhanteln','Schultern','Kurzhantel','B','Stehend die Hanteln seitlich bis Schulterhöhe heben und langsam ablassen.','Kein Schwung. Lieber leichter und sauber.',['cablelat','sidelat','machlat']);
 X('revpec','Reverse Butterfly','Schultern','Maschine','S','Mit der Brust zum Polster sitzen. Arme nach hinten auseinanderführen.','Für die hintere Schulter die Arme auf Schulterhöhe halten.',['revcable','facepull','revdbfly']);
 X('revcable','Reverse Cable Crossover','Schultern','Kabel','S','Zwischen zwei Kabeln auf Schulterhöhe, Kabel überkreuzt greifen und nach hinten auseinanderziehen.','Ohne Griffe direkt am Kabel ist es oft angenehmer.',['revpec','facepull','revdbfly']);
 X('facepull','Face Pull','Schultern','Kabel','A','Seil auf Kopfhöhe, zum Gesicht ziehen und die Hände dabei nach außen drehen.','Ellbogen hoch. Gut für die hintere Schulter und die Schultergesundheit.',['revpec','revcable','revdbfly']);
@@ -376,7 +383,7 @@ X('dbohp','Kurzhantel-Schulterdrücken sitzend','Schultern','Kurzhantel','A','Au
 X('bbohp','Schulterdrücken stehend','Schultern','Langhantel','B+','Stange vor den Schultern, Po und Bauch fest. Über den Kopf drücken, den Kopf dabei kurz nach hinten nehmen.','Nicht ins Hohlkreuz fallen.',['dbohp','machohp']);
 
 // Bizeps
-X('bayes','Bayesian Curl','Bizeps','Kabel','S+','Mit dem Rücken zum tiefen Kabelzug, ein Schritt nach vorne. Der Arm startet hinter dem Körper, dann nach vorne hochcurlen.','Der Ellbogen bleibt hinten, so arbeitet der Bizeps unter Dehnung. Nippards Nr. 1 für den Bizeps.',['inclinecurl','cablecurl','dbcurl']);
+X('bayes','Bayesian Curl','Bizeps','Kabel','S+','Mit dem Rücken zum tief eingestellten Kabelzug stehen und einen Schritt nach vorne gehen. Der Arm startet hinter dem Körper, dann nach vorne hochcurlen.','Der Ellbogen bleibt hinten, so arbeitet der Bizeps unter Dehnung. Nippards Nr. 1 für den Bizeps.',['inclinecurl','cablecurl','dbcurl']);
 X('preacher','Preacher Curl','Bizeps','Maschine','S','Oberarme auf dem Polster, etwa 45 Grad. Hochcurlen und unten fast ganz strecken.','Unten langsam werden, nicht fallen lassen. Geht an der Maschine oder mit Kurzhantel.',['preacherham','ezcurl','bayes']);
 X('preacherham','Preacher Hammer Curl','Bizeps','Kurzhantel','S','Wie Preacher Curl, aber mit der Hantel im Hammergriff, Daumen oben.','Trifft zusätzlich Brachialis und Unterarm.',['preacher','hammer']);
 X('inclinecurl','Schrägbank-Curl','Bizeps','Kurzhantel','A','Auf der Schrägbank zurückgelehnt, die Arme hängen hinter dem Körper. Hanteln hochcurlen.','Die Schultern bleiben hinten an der Bank.',['bayes','dbcurl']);
@@ -390,7 +397,7 @@ X('bbcurl','Langhantel-Curl','Bizeps','Langhantel','B','Gerade Stange schulterbr
 X('ohext','Overhead-Extension am Kabel','Trizeps','Kabel','S+','Mit Stange, Rücken zum Kabelzug, Ellbogen neben dem Kopf. Arme nach vorne oben strecken, dann tief zurück in die Dehnung.','Die Ellbogen bleiben vorne und eng. Nippards Nr. 1 für den Trizeps.',['ohrope','dbohext','katana']);
 X('ohrope','Overhead-Extension mit Seil','Trizeps','Kabel','A','Wie mit Stange, aber mit Seil. Oben die Seilenden leicht auseinanderziehen.','Fast so gut wie mit Stange, nur etwas schwerer zu steigern.',['ohext','dbohext','katana']);
 X('dbohext','Einarmige Overhead-Extension','Trizeps','Kurzhantel','A','Sitzend eine Hantel über dem Kopf. Hinter den Kopf absenken und wieder strecken.','Der Ellbogen zeigt nach oben, nicht zur Seite.',['ohext','katana','dbskull']);
-X('katana','Katana-Extension am Kabel','Trizeps','Kabel','A','Kabel tief, den Griff über die gegenüberliegende Schulter führen und diagonal nach oben strecken.','Gute Variante, wenn Übungen über Kopf am Ellbogen zwicken.',['ohext','dbohext']);
+X('katana','Katana-Extension am Kabel','Trizeps','Kabel','A','Einarmig am tief eingestellten Kabel. Den Griff hinter den Kopf nehmen, der Ellbogen zeigt nach oben, dann den Arm schräg nach oben strecken, wie beim Ziehen eines Schwerts vom Rücken.','Gute Variante, wenn Übungen über Kopf am Ellbogen zwicken.',['ohext','dbohext']);
 X('skull','Skullcrusher','Trizeps','Langhantel','S','Auf der Flachbank, SZ- oder Langhantel über der Brust. Hinter die Stirn absenken und strecken.','Ellbogen eng, Oberarme leicht nach hinten geneigt.',['dbskull','jmsmith','cgbench']);
 X('dbskull','Kurzhantel-Skullcrusher','Trizeps','Kurzhantel','A','Wie Skullcrusher, aber mit zwei Hanteln neben den Kopf absenken.','Angenehmer für die Handgelenke.',['skull','dbohext']);
 X('pressbar','Trizepsdrücken mit Stange','Trizeps','Kabel','A','Am hohen Kabel die Stange nach unten drücken, bis die Arme gestreckt sind.','Die Ellbogen bleiben am Körper.',['pressrope','kickcable']);
@@ -399,18 +406,18 @@ X('kickcable','Trizeps-Kickback am Kabel','Trizeps','Kabel','A','Vorgebeugt, Obe
 X('jmsmith','JM Press an der Smith-Maschine','Trizeps','Smith-Maschine','A','Wie enges Bankdrücken, aber die Stange Richtung Kinn absenken, die Ellbogen zeigen nach vorne.','Mischung aus Bankdrücken und Skullcrusher, gut schwer zu trainieren.',['cgbench','skull']);
 X('cgbench','Enges Bankdrücken','Trizeps','Langhantel','A','Bankdrücken mit schulterbreitem Griff, Ellbogen nah am Körper.','Nicht zu eng greifen, das belastet die Handgelenke.',['jmsmith','skull','dips']);
 
-// Beine (Quadrizeps)
-X('hack','Hack Squat','Beine','Maschine','S+','Rücken ans Polster, Füße schulterbreit. Tief runter, bis die Oberschenkel mindestens parallel sind, dann hochdrücken.','Die Knie dürfen über die Zehen. Füße tiefer auf der Platte trifft mehr die Quads.',['pendulum','smithsquat','squat','legpress']);
-X('squat','Kniebeuge','Beine','Langhantel','S','Stange auf dem oberen Rücken, Füße schulterbreit. Hüfte und Knie gleichzeitig beugen, tief runter, dann hochdrücken.','Bauch fest, die Knie zeigen in Richtung der Zehen.',['smithsquat','hack','frontsquat','goblet']);
-X('pendulum','Pendulum Squat','Beine','Maschine','S','Schultern unter die Polster, im Bogen tief runter und wieder hoch.','Sehr tiefe Position möglich, schont den Rücken.',['hack','smithsquat','legpress']);
-X('smithsquat','Kniebeuge an der Smith-Maschine','Beine','Smith-Maschine','S','Füße etwas vor dem Körper, Stange auf dem oberen Rücken. Tief runter und hoch.','Du kannst sicher bis nah ans Versagen gehen.',['squat','hack','legpress']);
-X('frontsquat','Frontkniebeuge','Beine','Langhantel','A','Stange vorne auf den Schultern, Ellbogen hoch. Aufrecht tief runter.','Aufrechter Oberkörper: mehr Quads, weniger Rücken.',['squat','goblet','smithsquat']);
-X('legpress','45°-Beinpresse','Beine','Maschine','A','Füße schulterbreit auf der Platte. Schlitten tief ablassen und wieder hochdrücken.','Das Becken bleibt am Polster. Knie oben nicht ganz durchdrücken.',['hack','smithsquat','bss']);
-X('legext','Beinstrecker','Beine','Maschine','A','Knie auf Höhe der Drehachse. Beine strecken, oben kurz halten, langsam ablassen.','Leicht zurücklehnen dehnt den geraden Oberschenkelmuskel mehr.',['revnordic','sissy']);
-X('revnordic','Reverse Nordic','Beine','Körpergewicht','A','Auf den Knien, Oberkörper gerade. Langsam nach hinten lehnen und mit den Quads wieder hochziehen.','Matte unter die Knie. Zusatzgewicht oder 0 eintragen.',['legext','sissy']);
-X('sissy','Sissy Squat','Beine','Körpergewicht','B','An etwas festhalten, auf die Zehen gehen und die Knie nach vorne schieben, während der Oberkörper nach hinten geht.','Sehr starke Dehnung, anfangs vorsichtig.',['revnordic','legext']);
-X('goblet','Goblet Squat','Beine','Kurzhantel','B','Eine Hantel vor der Brust halten und tief in die Hocke gehen.','Gut zum Lernen der Kniebeuge.',['squat','bss','legpress']);
-X('bss','Bulgarian Split Squat','Beine','Kurzhantel','S','Hinterer Fuß auf der Bank, vorderer Fuß weit vorne. Tief runter und mit dem vorderen Bein hochdrücken.','Wiederholungen pro Bein, Gewicht pro Hand. Langer Schritt trifft mehr den Po.',['walklunge','smithlunge','stepup']);
+// Quadrizeps
+X('hack','Hack Squat','Quadrizeps','Maschine','S+','Rücken ans Polster, Füße schulterbreit. Tief runter, bis die Oberschenkel mindestens parallel sind, dann hochdrücken.','Die Knie dürfen über die Zehen. Füße tiefer auf der Platte trifft mehr die Quads. Nippards Nr. 1 für die Quads.',['pendulum','smithsquat','squat','legpress']);
+X('squat','Kniebeuge','Quadrizeps','Langhantel','S','Stange auf dem oberen Rücken, Füße schulterbreit. Hüfte und Knie gleichzeitig beugen, tief runter, dann hochdrücken.','Bauch fest, Fersen am Boden, die Knie zeigen in Richtung der Zehen. Nur so tief, wie der Rücken gerade bleibt.',['smithsquat','hack','frontsquat','goblet']);
+X('pendulum','Pendulum Squat','Quadrizeps','Maschine','S','Schultern unter die Polster, im Bogen tief runter und wieder hoch.','Sehr tiefe Position möglich, schont den Rücken.',['hack','smithsquat','legpress']);
+X('smithsquat','Kniebeuge an der Smith-Maschine','Quadrizeps','Smith-Maschine','S','Füße etwas vor dem Körper, Stange auf dem oberen Rücken. Tief runter und hoch.','Du kannst sicher bis nah ans Versagen gehen.',['squat','hack','legpress']);
+X('frontsquat','Frontkniebeuge','Quadrizeps','Langhantel','A','Stange vorne auf den Schultern, Ellbogen hoch. Aufrecht tief runter.','Aufrechter Oberkörper: mehr Quads, weniger Rücken.',['squat','goblet','smithsquat']);
+X('legpress','45°-Beinpresse','Quadrizeps','Maschine','A','Füße schulterbreit auf der Platte. Schlitten tief ablassen und wieder hochdrücken.','Das Becken bleibt am Polster. Knie oben nicht ganz durchdrücken.',['hack','smithsquat','bss']);
+X('legext','Beinstrecker','Quadrizeps','Maschine','A','Knie auf Höhe der Drehachse. Beine strecken, oben kurz halten, langsam ablassen.','Leicht zurücklehnen dehnt den geraden Oberschenkelmuskel mehr.',['revnordic','sissy']);
+X('revnordic','Reverse Nordic','Quadrizeps','Körpergewicht','A','Auf den Knien, Oberkörper gerade. Langsam nach hinten lehnen und mit den Quads wieder hochziehen.','Matte unter die Knie. Zusatzgewicht oder 0 eintragen.',['legext','sissy']);
+X('sissy','Sissy Squat','Quadrizeps','Körpergewicht','B','An etwas festhalten, auf die Zehen gehen und die Knie nach vorne schieben, während der Oberkörper nach hinten geht.','Sehr starke Dehnung, anfangs vorsichtig.',['revnordic','legext']);
+X('goblet','Goblet Squat','Quadrizeps','Kurzhantel','B','Eine Hantel vor der Brust halten und tief in die Hocke gehen.','Gut zum Lernen der Kniebeuge.',['squat','bss','legpress']);
+X('bss','Bulgarian Split Squat','Quadrizeps','Kurzhantel','S','Hinterer Fuß auf der Bank, vorderer Fuß weit vorne. Tief runter und mit dem vorderen Bein hochdrücken.','Wiederholungen pro Bein, Gewicht pro Hand. Langer Schritt trifft mehr den Po.',['walklunge','smithlunge','stepup']);
 
 // Po
 X('walklunge','Ausfallschritte gehend','Po','Kurzhantel','S','Mit Hanteln große Schritte nach vorne machen, das hintere Knie fast bis zum Boden.','Großer Schritt und leicht nach vorne lehnen. Nippards Nr. 1 für den Po.',['bss','smithlunge','stepup']);
@@ -455,6 +462,10 @@ R('legs','BE','Beine','Quads, Beinbeuger, Waden',[['hack',3,6,10,180],['rdl',3,6
 R('pushb','PU2','Push B','Maschinen-Fokus',[['machpress',3,8,12,120],['incsmith',3,8,12,120],['dbohp',2,8,12,120],['cablelat',3,12,20,60],['pecdeck',2,12,15,60],['skull',3,10,15,90]]);
 R('pullb','PL2','Pull B','Klimmzüge & Rudern',[['pullup',3,6,10,150],['meadows',3,8,12,120],['prayer',2,12,15,75],['facepull',3,12,20,60],['inclinecurl',3,10,15,60],['preacher',2,10,15,60]]);
 R('legsb','BE2','Beine B','Po & Beinbeuger',[['squat',3,5,8,180],['seatcurl',3,8,12,90],['bss',3,8,12,120],['hyper',2,10,15,90],['abduct',2,12,20,60],['calf',3,10,15,60]]);
+
+// Muskelbereiche je Routine, für die Warnung bei zwei Tagen hintereinander
+const ZONES = {ga:['push','pull','legs'], gb:['push','pull','legs'], gc:['push','pull','legs'], oa:['push','pull'], ob:['push','pull'],
+  ua:['legs'], ub:['legs'], legs:['legs'], legsb:['legs'], push:['push'], pushb:['push'], pull:['pull'], pullb:['pull']};
 
 /* ---------- Splits ---------- */
 // Wochenplan Mo..So, null = Ruhetag
@@ -518,20 +529,39 @@ const ICON = {
 };
 
 /* ---------- State ---------- */
-const DEFAULT_SETTINGS = {split:'ul4', swaps:{}};
+const DEFAULT_SETTINGS = {split:'ul4', swaps:{}, days:{}};
 const S = { view:'training', lastView:null, mode:'loading', loaded:false, workouts:[], draft:null, rest:null, note:null, chartEx:null, wantWorkout:false,
-  settings:clone(DEFAULT_SETTINGS), libGroup:'Alle', sheetCtx:null };
+  settings:clone(DEFAULT_SETTINGS), libGroup:'Alle', sheetCtx:null, daysDraft:null };
 let workCol = null, draftRef = null, settingsRef = null;
 
 function validDraft(d){ return d && typeof d === 'object' && Array.isArray(d.exercises) && typeof d.startedAt === 'number' && !!ROUTINES[d.dayId] && d.exercises.every(e=>e && EX[e.exId] && Array.isArray(e.sets)); }
 function normDraft(d){ d.exercises.forEach(e => { if (!e.orig || !EX[e.orig]) e.orig = e.exId; }); return d; }
 function validSettings(o){
   if (!o || typeof o !== 'object') return null;
-  const out = {split: SPLITS.some(s=>s.id===o.split) ? o.split : DEFAULT_SETTINGS.split, swaps:{}};
+  const out = {split: SPLITS.some(s=>s.id===o.split) ? o.split : DEFAULT_SETTINGS.split, swaps:{}, days:{}};
   if (o.swaps && typeof o.swaps === 'object') for (const [k,v] of Object.entries(o.swaps)) if (EX[k] && EX[v] && k !== v) out.swaps[k] = v;
+  if (o.days && typeof o.days === 'object') for (const sp of SPLITS){ const d = o.days[sp.id]; if (validDays(sp, d)) out.days[sp.id] = d.slice().sort((a,b)=>a-b); }
   return out;
 }
 const curSplit = () => SPLITS.find(s=>s.id===S.settings.split) || SPLITS[1];
+function validDays(sp, d){ return Array.isArray(d) && d.length === sp.days && new Set(d).size === d.length && d.every(i=>Number.isInteger(i) && i >= 0 && i <= 6); }
+const defaultDays = sp => sp.sched.map((r,i)=>r?i:-1).filter(i=>i>=0);
+function schedFrom(sp, days){ const seq = sp.sched.filter(Boolean), arr = Array(7).fill(null); days.slice().sort((a,b)=>a-b).forEach((d,i)=>{ arr[d] = seq[i]; }); return arr; }
+function curSched(sp){ const d = S.settings.days && S.settings.days[sp.id]; return validDays(sp, d) ? schedFrom(sp, d) : sp.sched; }
+const daysLabel = sp => curSched(sp).map((r,i)=>r?DAYS[i]:null).filter(Boolean).join(' · ');
+function daysWarnings(sched){
+  const out = [];
+  for (let i = 0; i < 7; i++){
+    const a = sched[i], b = sched[(i+1)%7];
+    if (!a || !b) continue;
+    const za = ZONES[a] || [], zb = ZONES[b] || [];
+    if (za.some(z=>zb.includes(z))) out.push(`${DAYS[i]} und ${DAYS[(i+1)%7]}: ${ROUTINES[a].name} und ${ROUTINES[b].name} trainieren teils dieselben Muskeln an zwei Tagen hintereinander. Besser einen Ruhetag dazwischen legen.`);
+  }
+  let run = 0, maxRun = 0;
+  for (let i = 0; i < 14; i++){ run = sched[i%7] ? run + 1 : 0; maxRun = Math.max(maxRun, run); }
+  if (maxRun >= 4 && maxRun < 7 && sched.filter(Boolean).length < 6) out.push(`${maxRun} Trainingstage am Stück. Ein Ruhetag zwischendurch hilft der Erholung.`);
+  return out;
+}
 const eff = id => S.settings.swaps[id] && EX[S.settings.swaps[id]] ? S.settings.swaps[id] : id;
 function splitRoutines(sp){ return [...new Set(sp.sched.filter(Boolean))].map(id=>ROUTINES[id]); }
 function weekSlots(sp, now){
@@ -539,7 +569,7 @@ function weekSlots(sp, now){
   const counts = {};
   for (const w of S.workouts) if (w.startedAt >= ws) counts[w.dayId] = (counts[w.dayId]||0) + 1;
   const used = {};
-  return sp.sched.map(rid => { if (!rid) return {rid:null, done:false}; used[rid] = (used[rid]||0) + 1; return {rid, done: used[rid] <= (counts[rid]||0)}; });
+  return curSched(sp).map(rid => { if (!rid) return {rid:null, done:false}; used[rid] = (used[rid]||0) + 1; return {rid, done: used[rid] <= (counts[rid]||0)}; });
 }
 
 /* ---------- Storage ---------- */
@@ -698,11 +728,18 @@ function suggest(e, before){
   if (!prev) return null;
   const top = Math.max(...prev.map(s=>+s.kg||0));
   const hitTop = prev.length >= e.planned && prev.every(s=>(+s.reps||0) >= e.hi);
-  const inc = e.exId === 'cablelat' || e.exId === 'leanlat' || e.exId === 'dblat' || EX[e.exId].m === 'Bizeps' ? 1 : EX[e.exId].e === 'Kurzhantel' ? 2 : (EX[e.exId].m === 'Beine' || EX[e.exId].m === 'Beinbeuger' || EX[e.exId].m === 'Waden') && EX[e.exId].e !== 'Kabel' ? 5 : 2.5;
+  const inc = incFor(e.exId);
   if (hitTop && top > 0) return {up:true, kg:+(top+inc).toFixed(2), text:`Letztes Mal alle Sätze am oberen Ende. Heute ${fKg(top+inc)} kg probieren.`};
   if (hitTop) return {up:true, kg:0, text:'Letztes Mal alle Sätze am oberen Ende. Heute Zusatzgewicht probieren.'};
   if (top > 0) return {up:false, kg:top, text:`Bei ${fKg(top)} kg bleiben, bis du in allen Sätzen ${e.hi} Wiederholungen schaffst.`};
   return {up:false, kg:0, text:`Wiederholungen steigern, bis du in allen Sätzen ${e.hi} schaffst.`};
+}
+function incFor(id){
+  const x = EX[id];
+  if (x.m === 'Bizeps' || (x.m === 'Schultern' && !['machohp','dbohp','bbohp'].includes(id))) return 1;
+  if (x.e === 'Kurzhantel') return 2;
+  if (['Quadrizeps','Beinbeuger','Po','Waden'].includes(x.m) && x.e !== 'Kabel') return 5;
+  return 2.5;
 }
 function placeholders(e, si, prev, sg){
   const p = prev ? (prev[si] || prev[prev.length-1]) : null;
@@ -875,7 +912,7 @@ function doSwap(alt){
   else if (ctx.mode === 'plan') setSwap(ctx.orig, alt);
   closeSheet(); render();
 }
-function miniWeek(sp){ return `<div class="mini">${sp.sched.map((r,i)=>`<span class="${r?'on':''}" title="${DAYS_LONG[i]}">${DAYS[i]}</span>`).join('')}</div>`; }
+function miniWeek(sp){ return `<div class="mini">${curSched(sp).map((r,i)=>`<span class="${r?'on':''}" title="${DAYS_LONG[i]}">${DAYS[i]}</span>`).join('')}</div>`; }
 function openSplits(){
   const cur = S.settings.split;
   openSheet(`<h2>Split wählen</h2><p>Dein Verlauf bleibt erhalten. Vorher-Werte und Rekorde hängen an der Übung, nicht am Split.</p>
@@ -886,6 +923,37 @@ function openSplits(){
       <p class="small">${splitRoutines(sp).map(r=>esc(r.name)).join(' · ')}</p>
     </div>`).join('')}</div>
     <button class="btn ghost block" data-act="close-sheet">Schließen</button>`);
+}
+
+
+function openDays(){ const sp = curSplit(); S.daysDraft = curSched(sp).map((r,i)=>r?i:-1).filter(i=>i>=0); renderDaysSheet(true); }
+function renderDaysSheet(first, focusIdx){
+  const sp = curSplit(), n = sp.days, seq = sp.sched.filter(Boolean);
+  const sel = S.daysDraft.slice().sort((a,b)=>a-b), ok = sel.length === n;
+  const preview = ok ? schedFrom(sp, sel) : null;
+  const warns = ok ? daysWarnings(preview) : [];
+  const isDefault = sel.join() === defaultDays(sp).join();
+  const html = `<h2>Trainingstage</h2>
+    <p>Wähl genau ${n} Tage für ${esc(splitLabel(sp))}. Die Routinen kommen in dieser Reihenfolge: ${seq.map(id=>esc(ROUTINES[id].name)).join(' → ')}.</p>
+    <div class="daypick" role="group" aria-label="Wochentage">${DAYS.map((d,i)=>`<button class="dp" data-act="day-toggle" data-i="${i}" aria-pressed="${sel.includes(i)}" aria-label="${DAYS_LONG[i]}">${d}</button>`).join('')}</div>
+    <p class="small" style="margin:0">${sel.length} von ${n} Tagen gewählt${sel.length > n ? '. Wähl ' + (sel.length-n) + ' ab.' : sel.length < n ? '. Wähl noch ' + (n-sel.length) + ' dazu.' : ''}</p>
+    ${ok ? `<ul class="exlist" style="margin:0">${preview.map((r,i)=>`<li><b>${DAYS_LONG[i]}</b><span>${r ? esc(ROUTINES[r].name) : 'Ruhetag'}</span></li>`).join('')}</ul>` : ''}
+    ${warns.length ? `<div class="warnbox">${warns.map(w=>`<p>${esc(w)}</p>`).join('')}</div>` : ok ? '<p class="small" style="margin:0">Passt: Kein Muskel wird an zwei Tagen hintereinander trainiert.</p>' : ''}
+    <div class="acts">
+      <button class="btn primary block" data-act="days-save" ${ok ? '' : 'disabled'}>Speichern</button>
+      ${isDefault ? '' : `<button class="btn ghost block" data-act="days-reset">Standard: ${esc(defaultDays(sp).map(i=>DAYS[i]).join(' · '))}</button>`}
+      <button class="btn ghost block" data-act="close-sheet">Abbrechen</button>
+    </div>`;
+  if (first){ openSheet(html); return; }
+  const b = $('#sheet-body'), st = b.scrollTop; b.innerHTML = html; b.scrollTop = st;
+  if (focusIdx != null){ const el = b.querySelector(`[data-act="day-toggle"][data-i="${focusIdx}"]`); if (el) el.focus({preventScroll:true}); }
+}
+function toggleDay(i){ const d = S.daysDraft || []; S.daysDraft = d.includes(i) ? d.filter(x=>x!==i) : [...d, i]; renderDaysSheet(false, i); }
+function saveDays(){
+  const sp = curSplit(), sel = (S.daysDraft||[]).slice().sort((a,b)=>a-b);
+  if (!validDays(sp, sel)) return;
+  if (sel.join() === defaultDays(sp).join()) delete S.settings.days[sp.id]; else S.settings.days[sp.id] = sel;
+  saveSettings(); closeSheet(); render(); toast(`Trainingstage gespeichert: ${sel.map(i=>DAYS[i]).join(' · ')}`);
 }
 
 /* ---------- Sheet & toast ---------- */
@@ -941,10 +1009,11 @@ function viewTraining(){
   if (S.draft){
     h += `<button class="resume" data-act="resume"><span class="pulse"></span><span class="grow"><b>${esc(S.draft.dayName)} läuft</b><small>Tippen zum Fortsetzen</small></span><span class="time" id="resume-time">${fmtDur((now-S.draft.startedAt)/1000)}</span></button>`;
   }
-  h += `<button class="splitbar" data-act="splits"><span class="grow"><small>Dein Split</small><b>${esc(splitLabel(sp))}</b><small>${esc(sp.freq)}</small></span><span class="chip">Wechseln</span></button>`;
+  h += `<button class="splitbar" data-act="splits"><span class="grow"><small>Dein Split</small><b>${esc(splitLabel(sp))}</b><small>${esc(daysLabel(sp))} · ${esc(sp.freq)}</small></span><span class="chip">Wechseln</span></button>`;
   const today = slots[ti];
   let ni = slots.findIndex((s,i)=>i>ti && s.rid && !s.done);
-  const nextLine = ni >= 0 ? {when:DAYS_LONG[ni], r:ROUTINES[slots[ni].rid]} : (() => { const fi = sp.sched.findIndex(Boolean); return {when:'nächste Woche ' + DAYS_LONG[fi], r:ROUTINES[sp.sched[fi]]}; })();
+  const cs = curSched(sp);
+  const nextLine = ni >= 0 ? {when:DAYS_LONG[ni], r:ROUTINES[slots[ni].rid]} : (() => { const fi = cs.findIndex(Boolean); return {when:'nächste Woche ' + DAYS_LONG[fi], r:ROUTINES[cs[fi]]}; })();
   const nextHtml = `<div class="next"><div><small>Nächstes Training · ${esc(nextLine.when)}</small><b>${esc(nextLine.r.name)}</b></div><button class="btn ghost sm" data-act="start" data-d="${nextLine.r.id}">Jetzt starten</button></div>`;
   if (today.rid && !today.done){
     const r = ROUTINES[today.rid];
@@ -965,9 +1034,9 @@ function viewTraining(){
     const lab = r ? `${DAYS_LONG[i]}: ${r.name}${s.done?', erledigt':''}` : `${DAYS_LONG[i]}: Ruhetag`;
     h += `<div class="${cls}" role="listitem" aria-label="${esc(lab)}"><span class="d">${DAYS[i]}</span><span class="c">${r ? (s.done ? '✓' : r.short) : '–'}</span></div>`;
   });
-  h += `</div><div class="h2">Routinen<span>Tipp auf eine Übung zum Erklären oder Tauschen</span></div>`;
+  h += `</div><div class="weekfoot"><button class="btn ghost sm" data-act="days">Trainingstage ändern</button></div><div class="h2">Routinen<span>Tipp auf eine Übung zum Erklären oder Tauschen</span></div>`;
   for (const r of splitRoutines(sp)){
-    const dayIdx = sp.sched.map((x,i)=>x===r.id?i:-1).filter(i=>i>=0);
+    const dayIdx = cs.map((x,i)=>x===r.id?i:-1).filter(i=>i>=0);
     const doneR = slots.some(s=>s.rid===r.id && s.done);
     const last = S.workouts.find(w=>w.dayId===r.id);
     const active = S.draft && S.draft.dayId === r.id;
@@ -1249,6 +1318,10 @@ document.addEventListener('click', ev => {
     case 'swap': doSwap(a.dataset.alt); break;
     case 'unswap': setSwap(a.dataset.o, a.dataset.o); render(); break;
     case 'splits': openSplits(); break;
+    case 'days': openDays(); break;
+    case 'day-toggle': toggleDay(+a.dataset.i); break;
+    case 'days-save': saveDays(); break;
+    case 'days-reset': S.daysDraft = defaultDays(curSplit()); renderDaysSheet(false); break;
     case 'pick-split': { const sp = SPLITS.find(s=>s.id===a.dataset.s); if (sp){ S.settings.split = sp.id; saveSettings(); closeSheet(); render(); toast(`${splitLabel(sp)} ist jetzt dein Split`); } break; }
     case 'lib-group': S.libGroup = a.dataset.g; render(); break;
     case 'finish': openFinish(); break;
