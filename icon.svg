@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#18222f"/>
+      <stop offset="1" stop-color="#0b0f15"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a9dff"/>
+      <stop offset="1" stop-color="#2f74e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- Hantelstange -->
+  <rect x="176" y="240" width="160" height="32" rx="6" fill="#dfe6ef"/>
+  <!-- Endkappen -->
+  <rect x="78" y="228" width="26" height="56" rx="8" fill="#dfe6ef"/>
+  <rect x="408" y="228" width="26" height="56" rx="8" fill="#dfe6ef"/>
+  <!-- Scheiben links -->
+  <rect x="98" y="160" width="46" height="192" rx="12" fill="url(#plate)"/>
+  <rect x="146" y="188" width="34" height="136" rx="10" fill="url(#plate)"/>
+  <!-- Scheiben rechts -->
+  <rect x="368" y="160" width="46" height="192" rx="12" fill="url(#plate)"/>
+  <rect x="332" y="188" width="34" height="136" rx="10" fill="url(#plate)"/>
+  <!-- Fortschrittshaken -->
+  <path d="M214 372l26 24 58-58" fill="none" stroke="#2fbf71" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

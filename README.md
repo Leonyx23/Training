@@ -16,12 +16,15 @@ Ein Trainings-Logbuch für Muskelaufbau als einzelne HTML-Datei. Im Aufbau orien
 
 `index.html` im Browser öffnen. Es wird nichts installiert und kein Server gebraucht.
 
-Als Website: In den Repository-Einstellungen unter **Settings → Pages** den Branch `main` als Quelle wählen. Das Logbuch ist dann unter `https://leonyx23.github.io/Training/` erreichbar.
+Als Website läuft es über GitHub Pages: https://leonyx23.github.io/Training/
+
+**Als App aufs Handy:** Die Seite im Browser öffnen und „Zum Home-Bildschirm“ wählen. Auf dem iPhone geht das in Safari über das Teilen-Symbol, auf Android in Chrome über das Menü. Danach startet das Logbuch mit eigenem Icon im Vollbild wie eine App.
 
 ## Wo die Daten liegen
 
 - **Als Claude-Artefakt** werden die Daten im eigenen Claude-Konto gespeichert.
 - **Im normalen Browser oder über GitHub Pages** liegen sie im lokalen Speicher dieses Browsers auf diesem Gerät. Wer den Browserverlauf oder die Website-Daten löscht, löscht damit auch die Workouts.
+- **Auf dem iPhone** hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt von Safari. Am besten immer nur über das Icon öffnen.
 
 ## Hinweis
 
