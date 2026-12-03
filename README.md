@@ -12,6 +12,7 @@ Ein Trainings-Logbuch für Muskelaufbau als einzelne HTML-Datei. Im Aufbau orien
 - **Progression:** Wer in allen Sätzen das obere Ende der Wiederholungen schafft, bekommt mehr Gewicht vorgeschlagen.
 - **Workout zusammenstellen:** in drei Schritten wie bei [workout.cool](https://workout.cool): Ausrüstung wählen, Muskeln auf der Körperkarte antippen, Übungen anpassen (neu würfeln, tauschen, sortieren, entfernen, Video suchen). Danach direkt starten oder als eigenes Workout speichern.
 - **Übungsbibliothek:** 101 Übungen mit Ausführung, Hinweisen und Alternativen, auch für zu Hause (Kurzhanteln, Kettlebell, Band, Körpergewicht) und für den Bauch.
+- **Übungsbilder:** Zu jeder Übung zeigt eine selbst gezeichnete Figur die Bewegung von der Start- bis zur Endposition, mit Gerät. Die arbeitenden Muskeln sind farbig: hellblau der Hauptmuskel, dunkelblau die Hilfsmuskeln. Eine Muskelkarte von vorne und hinten zeigt dasselbe noch einmal, die Namen stehen daneben. Wer in den Systemeinstellungen weniger Bewegung eingestellt hat, sieht Start und Ende als zwei Standbilder.
 - **Übungen tauschen:** Fehlt ein Gerät, lässt sich jede Übung durch eine Alternative ersetzen, nur für heute oder dauerhaft.
 - **Verlauf und Fortschritt:** Workouts nach Woche, Volumen pro Woche, Gewichtsverlauf pro Übung, Rekorde mit geschätztem 1RM und eine Deload-Erinnerung nach 6 Wochen.
 
