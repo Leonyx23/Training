@@ -10,7 +10,8 @@ Ein Trainings-Logbuch für Muskelaufbau als einzelne HTML-Datei. Im Aufbau orien
 - **Training abbrechen:** jederzeit über ✕, wahlweise mit oder ohne die schon abgehakten Sätze.
 - **Pausentimer:** startet beim Abhaken automatisch mit der Pausenzeit der Übung.
 - **Progression:** Wer in allen Sätzen das obere Ende der Wiederholungen schafft, bekommt mehr Gewicht vorgeschlagen.
-- **Übungsbibliothek:** 88 Übungen mit Ausführung, Hinweisen und Alternativen.
+- **Workout zusammenstellen:** in drei Schritten wie bei [workout.cool](https://workout.cool): Ausrüstung wählen, Muskeln auf der Körperkarte antippen, Übungen anpassen (neu würfeln, tauschen, sortieren, entfernen, Video suchen). Danach direkt starten oder als eigenes Workout speichern.
+- **Übungsbibliothek:** 101 Übungen mit Ausführung, Hinweisen und Alternativen, auch für zu Hause (Kurzhanteln, Kettlebell, Band, Körpergewicht) und für den Bauch.
 - **Übungen tauschen:** Fehlt ein Gerät, lässt sich jede Übung durch eine Alternative ersetzen, nur für heute oder dauerhaft.
 - **Verlauf und Fortschritt:** Workouts nach Woche, Volumen pro Woche, Gewichtsverlauf pro Übung, Rekorde mit geschätztem 1RM und eine Deload-Erinnerung nach 6 Wochen.
 
@@ -29,5 +30,8 @@ Als Website läuft es über GitHub Pages: https://leonyx23.github.io/Training/
 - **Auf dem iPhone** hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt von Safari. Am besten immer nur über das Icon öffnen.
 
 ## Hinweis
+
+Der Ablauf von „Workout zusammenstellen“ orientiert sich an [workout.cool](https://github.com/Snouzy/workout-cool) (MIT-Lizenz). Code und Übungsdaten wurden nicht übernommen. Die Auswahl läuft komplett auf der eigenen Übungsbibliothek.
+
 
 Die Übungsauswahl und die Tier-Bewertungen (S+, S, A, B) beruhen auf Jeff Nippards YouTube-Serie „The Best and Worst Exercises“. Die Pläne selbst sind eine eigene Zusammenstellung. Das Projekt steht in keiner Verbindung zu Jeff Nippard oder Hevy.
